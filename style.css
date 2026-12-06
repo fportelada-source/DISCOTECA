@@ -3796,9 +3796,10 @@ a.app-nav-logo::before { content: ""; display: inline-block; width: 26px; height
 .hb-barra { display: none; }
 .hb-barra[hidden] { display: none !important; }
 @media (max-width: 960px) {
-  .hb-com-barra .app-nav-links, .hb-com-barra .app-nav-icon[href="perfil.html"] { display: none; }
-  .hb-com-barra .app-nav { padding-bottom: 12px; }
-  body.hb-com-barra { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .hb-com-barra .app-nav-links, .hb-com-barra .app-nav-icon[href="perfil.html"],
+  html.hb-sessao .app-nav-links, html.hb-sessao .app-nav-icon[href="perfil.html"] { display: none; }
+  .hb-com-barra .app-nav, html.hb-sessao .app-nav { padding-bottom: 12px; }
+  body.hb-com-barra, html.hb-sessao body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .hb-barra {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
     height: calc(68px + env(safe-area-inset-bottom)); padding: 0 6px env(safe-area-inset-bottom);

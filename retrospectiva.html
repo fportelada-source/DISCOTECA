@@ -73,6 +73,9 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 @keyframes enche{to{width:var(--w)}}
 /* 6 final */
 #t-final{padding-top:15cqw}
+#t-final .fundo-capa{position:absolute;inset:-8%;background:center/cover;opacity:.42;filter:blur(18px) saturate(1.15);transform:scale(1.05);z-index:0;pointer-events:none}
+#t-final .fundo-capa::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.8) 0%,rgba(13,12,10,.33) 35%,rgba(13,12,10,.13) 70%,rgba(13,12,10,.6) 100%)}
+#t-final > *:not(.fundo-capa){position:relative;z-index:1}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;margin-top:4.2cqw}
 .cx{background:#171512;border:1px solid #2a2721;border-radius:14px;padding:3.2cqw}
 .cx small{display:block;font-size:2.6cqw;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;margin-bottom:1cqw}
@@ -113,6 +116,7 @@ function apiFetch(url, opcoes = {}) {
 }
 </script>
 <script src="compartilhar.js?v=16"></script>
+<script src="retrospectiva-video.js?v=1"></script>
 <script>
 (function () {
   const palco = document.getElementById('palco');
@@ -174,7 +178,8 @@ function apiFetch(url, opcoes = {}) {
       <div class="form sobe d2">${FORM.filter(f => r.formatos[f[0]]).map(f => `<div><div class="l"><span>${f[1]}</span><b>${r.formatos[f[0]]}</b></div><div class="b"><i style="--w:${Math.max(3, Math.round(100 * r.formatos[f[0]] / tot))}%;background:var(${f[2]})"></i></div></div>`).join('')}</div>` });
     }
     const lista = (arr, campo) => arr.slice(0, 3).map((x, i) => `<div><em>${i + 1}</em><span>${esc(x[campo])}</span></div>`).join('');
-    t.push({ id: 'final', html: `
+    const capaFundo = ((r.discos || [])[0] || {}).capa_url || ((r.artistas || [])[0] || {}).capa_url || '';
+    t.push({ id: 'final', html: `${/^https:\/\//.test(capaFundo) ? `<div class="fundo-capa" style="background-image:url('${esc(capaFundo)}')"></div>` : ''}
       <div class="k sobe">Retrospectiva ${r.ano}</div>
       <div class="big sobe" style="font-size:8cqw;margin-top:1.6cqw">${r.nome ? 'O ano de ' + esc(r.nome) : 'O seu ano em discos'}</div>
       <div class="grid sobe d1">
@@ -367,6 +372,13 @@ function apiFetch(url, opcoes = {}) {
         y += 50 * k;
       }));
     } else {   // final
+      const fc = imgs && (imgs.disco || imgs.artista);
+      if (fc && window.HillaRetroVideo) {
+        const b = window.HillaRetroVideo._desfocada(fc, W * 1.2, H * 1.2, 40);
+        ctx.save(); ctx.globalAlpha = .42; ctx.drawImage(b, -W * .1, -H * .1); ctx.restore();
+        const g = ctx.createLinearGradient(0, 0, 0, H); [[0, .8], [.35, .33], [.7, .13], [1, .6]].forEach(([p, a]) => g.addColorStop(p, `rgba(13,12,10,${a})`)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        U.logoHilla(ctx, px, 30 * k, 15 * k, 'left', '#F0F0F0', 0.75); txt('RETROSPECTIVA', W - px, 32 * k, 500, 11, '#a39a8a', 1.5, 'right');
+      }
       ap(0, () => rotulo('Retrospectiva ' + r.ano, topo - 10 * k));
       ap(0, () => txt(r.nome ? 'O ano de ' + r.nome : 'O seu ano em discos', px, topo + 10 * k, 800, 30, '#F0F0F0', -.9));
       const gap = 10 * k, cw = (larg - gap) / 2, ch = 78 * k, y0 = topo + 62 * k;
@@ -416,33 +428,8 @@ function apiFetch(url, opcoes = {}) {
     if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return null;
     return VIDEO_TIPOS.find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || null;
   }
-  async function gravarVideo(aoProgresso) {
-    const tipo = tipoVideo();
-    if (!tipo) throw new Error('sem_suporte');
-    const W = 720, H = 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    await window.DiscotecaCompartilhar._util.fontesProntas();
-    const imgs = await imagensDasTelas();
-    const dur = telas.map((t, j) => j === telas.length - 1 ? 4.5 : 3.5), total = dur.reduce((a, b) => a + b, 0);
-    pintar(ctx, W, H, telas[0], 0, imgs, [0, telas.length, 0]);
-    const stream = cv.captureStream(30), pedacos = [];
-    const rec = new MediaRecorder(stream, { mimeType: tipo, videoBitsPerSecond: 5000000 });
-    rec.ondataavailable = e => { if (e.data && e.data.size) pedacos.push(e.data); };
-    const fim = new Promise((ok, erro) => { rec.onstop = ok; rec.onerror = e => erro(e.error || e); });
-    rec.start(250);
-    const ini = performance.now();
-    await new Promise(ok => {
-      (function quadro() {
-        const s = (performance.now() - ini) / 1000;
-        let j = 0, t = s; while (j < telas.length - 1 && t >= dur[j]) { t -= dur[j]; j++; }
-        pintar(ctx, W, H, telas[j], t, imgs, [j, telas.length, Math.min(1, t / dur[j])]);
-        aoProgresso(Math.min(99, Math.round(100 * s / total)));
-        if (s < total) requestAnimationFrame(quadro); else ok();
-      })();
-    });
-    rec.stop(); await fim; stream.getTracks().forEach(t => t.stop());
-    const mime = tipo.split(';')[0];
-    return { blob: new Blob(pedacos, { type: mime }), ext: mime === 'video/mp4' ? 'mp4' : 'webm' };
+  async function gravarVideo(aoProgresso) {   // vídeo v2: retrospectiva-video.js
+    return window.HillaRetroVideo.gravar(R, await imagensDasTelas(), arroba(), aoProgresso);
   }
   let gravando = false;
   async function exportarVideo() {

@@ -255,7 +255,7 @@
 
   // ---------- som: efeitos sintetizados na hora (sem arquivos, sem música de terceiros) ----------
   function trilha(ac, destino, cenas) {
-    const sr = ac.sampleRate, saida = ac.createGain(), comp = ac.createDynamicsCompressor(); saida.gain.value = .45; comp.threshold.value = -10; comp.ratio.value = 6; saida.connect(comp).connect(destino);
+    const sr = ac.sampleRate, saida = ac.createGain(), comp = ac.createDynamicsCompressor(); saida.gain.value = .08; comp.threshold.value = -10; comp.ratio.value = 6; saida.connect(comp).connect(destino);
     const ruido = (seg) => { const b = ac.createBuffer(1, Math.ceil(seg * sr), sr), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
     const t0 = ac.currentTime + .12;
     const bumbo = (t, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(160, t0 + t); o.frequency.exponentialRampToValueAtTime(42, t0 + t + .12); g.gain.setValueAtTime(vol, t0 + t); g.gain.exponentialRampToValueAtTime(.001, t0 + t + .4); o.connect(g).connect(saida); o.start(t0 + t); o.stop(t0 + t + .45); };

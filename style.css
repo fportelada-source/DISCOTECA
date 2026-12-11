@@ -3622,6 +3622,20 @@
       .lg-disc::before { width: 62px; height: 62px; }
     }
 
+    /* Login (v1.58): texto para quem é novo + celular pequeno mostra o botão de entrar na primeira tela */
+    .lg-novo { margin: 12px 0 0; font-size: 12.5px; line-height: 1.45; opacity: 0.75; text-align: center; }
+    .lg-novo b { color: var(--terracotta); font-weight: 600; }
+    @media (max-width: 600px) {
+      .lg-top { padding: 16px 0; }
+      .lg-grid { gap: 18px !important; padding-top: 0 !important; }
+      .lg-title { font-size: 34px; }
+      .lg-lede { margin: 12px 0 0; font-size: 14.5px; }
+      .lg-disc-area { display: none; }
+      .lg-stack .layer { display: none; }
+      .lg-body { padding: 22px 20px; }
+      .lg-body h2 { font-size: 22px; }
+    }
+
     /* Ícone ao lado do título: o SVG tem display inline no próprio HTML, por isso o !important */
     .st-hero h1 > svg, .col-hero h1 > svg, .wl-hero h1 > svg, .set-hero h1 > svg { display: none !important; }
     /* Importar: cabeçalho alinhado à esquerda como nas outras páginas */

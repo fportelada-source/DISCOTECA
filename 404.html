@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Página não encontrada · Hilla</title>
+  <link href="/fonts.css?v=1" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4" />
+  <style>
+    .nf { min-height: 100vh; display: flex; flex-direction: column; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .nf-main { flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 20px 0 80px; }
+    .nf-title { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+    .nf-title .accent { color: var(--terracotta); }
+    .nf-lede { font-size: 15.5px; line-height: 1.6; opacity: 0.55; margin: 18px 0 30px; max-width: 440px; }
+    .nf-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 14px; font: 600 14.5px 'Inter', sans-serif; text-decoration: none; }
+    .nf-btn.pri { background: var(--terracotta); color: #111; }
+    .nf-btn.sec { border: 1px solid var(--card-line); color: var(--paper); }
+    .nf-btn:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+    .nf-disco { position: relative; width: 300px; height: 300px; margin: 0 auto; border-radius: 50%; background: repeating-radial-gradient(circle at center, #121212 0 2px, #0e0e0e 2px 4px); box-shadow: 0 0 0 1px #262626, 0 30px 60px rgba(0, 0, 0, 0.6); }
+    .nf-disco::before { content: ""; position: absolute; inset: 0; margin: auto; width: 104px; height: 104px; border-radius: 50%; background: var(--terracotta); }
+    .nf-disco span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 30px 'Inter', sans-serif; color: #111; letter-spacing: -0.02em; }
+    @media (max-width: 800px) {
+      .nf { padding: 0 18px; }
+      .nf-main { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; align-content: start; flex: 0; }
+      .nf-arte { order: -1; }
+      .nf-disco { width: 200px; height: 200px; }
+      .nf-disco::before { width: 72px; height: 72px; }
+      .nf-disco span { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nf">
+    <header class="lg-top"><a href="/" class="app-nav-logo" style="text-decoration:none" aria-label="Hilla, início">hi<span>ll</span>a</a></header>
+    <main class="nf-main">
+      <section>
+        <div class="page-eyebrow">Página não encontrada</div>
+        <h1 class="nf-title">Esse disco não está <span class="accent">na prateleira.</span></h1>
+        <p class="nf-lede">O endereço pode ter mudado ou foi digitado com algum erro. Volte para o início ou dê uma olhada nos guias.</p>
+        <div class="nf-acoes">
+          <a class="nf-btn pri" href="/">Voltar para o início</a>
+          <a class="nf-btn sec" href="/guias/">Ver os guias</a>
+        </div>
+      </section>
+      <section class="nf-arte" aria-hidden="true"><div class="nf-disco"><span>404</span></div></section>
+    </main>
+  </div>
+</body>
+</html>

@@ -306,7 +306,10 @@
     });
     rec.stop(); await fim; stream.getTracks().forEach(t => t.stop()); if (ac) try { ac.close(); } catch (e) {}
     const mime = tipo.split(';')[0];
-    return { blob: new Blob(pedacos, { type: mime }), ext: mime === 'video/mp4' ? 'mp4' : 'webm' };
+    let blob = new Blob(pedacos, { type: mime });
+    // O MediaRecorder grava MP4 em pedaços; sem reescrever o cabeçalho, celular e Instagram leem só 3 segundos.
+    if (mime === 'video/mp4' && window.HillaMp4) blob = await window.HillaMp4.corrigirBlob(blob);
+    return { blob, ext: mime === 'video/mp4' ? 'mp4' : 'webm' };
   }
 
   window.HillaRetroVideo = { gravar, tipoVideo, _quadro: quadro, _montarCenas: montarCenas, _sulcos: sulcosFundo, _desfocada: desfocada };

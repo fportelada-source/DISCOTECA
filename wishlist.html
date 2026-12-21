@@ -754,7 +754,7 @@ function enviarCapaWishDoNavegador(recId, url) {
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
         cv.toBlob((blob) => {
           if (!blob) return ok();
-          const fd = new FormData(); fd.append('imagem', blob, 'capa.jpg');
+          const fd = new FormData(); fd.append('imagem', blob, 'capa.jpg'); fd.append('capa_url', url);   // o servidor confere se é a capa salva
           apiFetch(API_URL + `/recomendacoes/${recId}/guardar_capa`, { method: 'POST', body: fd }).catch(() => {}).finally(ok);
         }, 'image/jpeg', 0.85);
       } catch (e) { ok(); }

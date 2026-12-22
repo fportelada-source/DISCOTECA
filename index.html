@@ -24,7 +24,7 @@
   <script>try { if (localStorage.getItem('discoteca_session_token')) document.documentElement.classList.add('hb-sessao'); } catch (e) {}</script>
   <link rel="stylesheet" href="style.css?v=41" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="theme-color" content="#0A0A09" />
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=4" />
@@ -34,20 +34,22 @@
   <meta name="apple-mobile-web-app-title" content="Hilla" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hilla", "url": "https://hilla.com.br/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": "pt-BR", "description": "App grátis para catalogar sua coleção de discos de vinil, CDs e fitas, montar wishlist e registrar audições.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A Hilla é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Para catalogar seus discos, montar a wishlist e registrar audições, basta entrar com sua conta Google."}}, {"@type": "Question", "name": "Como catalogar meus discos de vinil e CDs?", "acceptedAnswer": {"@type": "Answer", "text": "Adicione cada disco pelo nome, pelo código de barras ou importando uma planilha. A Hilla completa sozinha a capa, o ano e o gênero, e você marca o formato e a condição."}}, {"@type": "Question", "name": "Como a Hilla sabe quais discos recomendar?", "acceptedAnswer": {"@type": "Answer", "text": "Ela olha o que você ouve no Spotify e o que já tem na prateleira, e sugere os álbuns que faltam, dizendo o porquê de cada um."}}, {"@type": "Question", "name": "Serve para quem está começando uma coleção?", "acceptedAnswer": {"@type": "Answer", "text": "Serve. A wishlist ajuda a decidir a primeira compra e as próximas, e a prateleira cresce junto com você."}}, {"@type": "Question", "name": "Posso mostrar minha coleção para outras pessoas?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Cada colecionador tem um perfil público opcional, com a prateleira, a wishlist e as últimas audições, que dá para compartilhar por link."}}]}]}</script>
   <link rel="stylesheet" href="amigos.css?v=3" />
+  <link rel="stylesheet" href="identidade/identidade.css?v=1">
 </head>
 <body>
 
   <!-- ===== LOGIN ===== -->
   <div id="loginScreen" class="lg">
     <header class="lg-top">
-      <div class="app-nav-logo">hi<span>ll</span>a</div>
+      <div class="app-nav-logo"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></div>
       <div class="lg-tag">Mídia física · inteligência digital</div>
     </header>
     <main class="lg-grid">
       <section>
         <div class="page-eyebrow">Boas-vindas à Hilla</div>
-        <h1 class="lg-title">Sua prateleira <span class="accent">está esperando.</span></h1>
-        <p class="lg-lede">O app grátis para catalogar sua coleção de discos de vinil, CDs e fitas. Seu gosto, sua estante, sua próxima compra.</p>
+        <h1 class="lg-title">Coleção não é <span class="accent">enfeite.</span></h1>
+        <div class="fx-mao">e a sua começa aqui.</div>
+        <p class="lg-lede">Descubra como começar e manter sua coleção de mídia física. Música que você pode pegar. Grátis pra sempre.</p>
         <div class="lg-pilares">
           <div class="lg-pilar"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><div><strong>Prateleira</strong><span>Cada disco que você tem, com formato, condição e capa.</span></div></div>
           <div class="lg-pilar"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><div><strong>Wishlist priorizada</strong><span>Recomendações a partir do que você ouve, com o porquê de cada uma.</span></div></div>
@@ -91,7 +93,7 @@
 
       <!-- SIDEBAR -->
       <header class="app-nav">
-        <a href="index.html" class="app-nav-logo" aria-label="Hilla — Início">hi<span>ll</span>a</a>
+        <a href="index.html" class="app-nav-logo" aria-label="Hilla — Início"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></a>
         <nav class="app-nav-links" aria-label="Navegação principal">
           <a href="index.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="lbl">Início</span></a>
           <a href="colecao.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Prateleira</span></a>
@@ -121,7 +123,7 @@
 
   <footer class="app-footer">
     <div class="app-footer-grid">
-      <div class="app-footer-brand"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo">hi<span>ll</span>a</div></div><p>Tudo que vale guardar. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#C9A24C;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></div>
+      <div class="app-footer-brand"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></div></div><p>Coleção não é enfeite. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#FF2F3D;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></div>
       <div class="app-footer-col"><h5>Navegar</h5><a href="colecao.html">Prateleira</a><a href="wishlist.html">Wishlist</a><a href="audicoes.html">Audições</a></div>
       <div class="app-footer-col"><h5>Inteligência</h5><a href="radar-musical.html">Radar Musical</a><a href="estatisticas.html">Estatísticas</a><a href="importar.html">Importar</a></div>
       <div class="app-footer-col"><h5>Conta</h5><a href="perfil.html">Perfil e configurações</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de Uso</a><a href="novidades.html">Novidades</a><a href="guias/">Guias</a><a href="academy.html">Academy</a></div>
@@ -415,8 +417,8 @@ function ocultarArtistaLacuna(artista, btnEl) {
 window.ocultarArtistaLacuna = ocultarArtistaLacuna;
 
 function iconeStatusAlbum(status) {
-  if (status === 'colecao') return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6b8c7a" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>';
-  if (status === 'wishlist') return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#c9a86b" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  if (status === 'colecao') return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6FA6B0" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>';
+  if (status === 'wishlist') return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FF2F3D" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
   return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4a4a4a" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 }
 
@@ -425,12 +427,16 @@ function renderModalLacunasConteudo(indice) {
   const el = document.getElementById('lacunasModalLista');
   if (!a || !el) return;
   document.getElementById('lacunasModalArtista').textContent = a.artista;
+  if (!Array.isArray(a.albuns) || !a.albuns.length) {
+    el.innerHTML = '<div class="lac-vazio"><b>Não consegui buscar os álbuns agora.</b>A fonte dos dados não respondeu. Tenta de novo daqui a pouco.</div>';
+    return;
+  }
   el.innerHTML = a.albuns.map((album, idxAlbum) => {
     let acao;
     if (album.status === 'colecao') {
-      acao = `<span style="font-size:10px; color:#6b8c7a; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('colecao')} Na prateleira</span>`;
+      acao = `<span style="font-size:10px; color:#6FA6B0; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('colecao')} Na prateleira</span>`;
     } else if (album.status === 'wishlist') {
-      acao = `<span style="font-size:10px; color:#c9a86b; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('wishlist')} Na Wishlist</span>`;
+      acao = `<span style="font-size:10px; color:#FF2F3D; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('wishlist')} Na Wishlist</span>`;
     } else {
       acao = `<button type="button" class="btn-outline-terracota" style="font-size:10.5px; padding:3px 10px;" id="lacuna-btn-add-${indice}-${idxAlbum}" onclick="adicionarLacunaWishlist(${indice}, ${idxAlbum}, this)"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Adicionar</button>`;
     }
@@ -481,7 +487,7 @@ function adicionarLacunaWishlist(indice, idxAlbum, btnEl) {
       // Atualiza estado sem precisar recarregar nada
       album.status = 'wishlist';
       const acaoEl = document.getElementById(`lacuna-acao-${indice}-${idxAlbum}`);
-      if (acaoEl) acaoEl.innerHTML = `<span style="font-size:10px; color:#c9a86b; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('wishlist')} Na Wishlist</span>`;
+      if (acaoEl) acaoEl.innerHTML = `<span style="font-size:10px; color:#FF2F3D; display:flex; align-items:center; gap:4px;">${iconeStatusAlbum('wishlist')} Na Wishlist</span>`;
 
       const faltandoAgora = a.albuns.filter(x => x.status === 'faltando').length;
       const badgeFaltando = document.getElementById(`lacuna-faltando-${indice}`);
@@ -652,9 +658,9 @@ function renderDashboard(colecao, wishlist, stats, perfil) {
 
   html += `<div class="dash-head">
     <div class="dash-head-text">
-      <div class="dash-eyebrow">Bem-vindo de volta${primeiroNome ? ', ' + escapeHtml(primeiroNome) : ''}</div>
+      <div class="dash-eyebrow">${(totalDiscos === 0 && wishlist.length === 0) ? 'Bem-vindo' : 'Bem-vindo de volta'}${primeiroNome ? ', ' + escapeHtml(primeiroNome) : ''}</div>
       <h1 class="dash-title">Sua prateleira <span class="accent">está esperando.</span></h1>
-      <p class="dash-lede">${totalDiscos} ${totalDiscos === 1 ? 'disco' : 'discos'}, ${artistasUnicos.size} ${artistasUnicos.size === 1 ? 'artista' : 'artistas'} e ${wishlist.length} na wishlist.</p>
+      <p class="dash-lede">${(totalDiscos === 0 && wishlist.length === 0) ? 'Comece pela sua prateleira ou pelo que você ouve.' : `${totalDiscos} ${totalDiscos === 1 ? 'disco' : 'discos'}, ${artistasUnicos.size} ${artistasUnicos.size === 1 ? 'artista' : 'artistas'} e ${wishlist.length} na wishlist.`}</p>
       <div class="dash-tags">
         ${formatosTag.map(f => `<a href="${f.href}" class="dash-tag dash-tag-link">${f.label} <small>${f.valor}</small><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>`).join('')}
       </div>
@@ -693,13 +699,7 @@ function renderDashboard(colecao, wishlist, stats, perfil) {
   } else {
     html += `
     <div class="dash-feature dash-feature-vazio">
-      <div class="dash-stack-top">
-        <div class="dash-stack-info">
-          <h2>Nada na wishlist ainda</h2>
-          <div class="desc">Importe suas playlists para gerar recomendações.</div>
-          <a href="importar.html" class="btn">Ir para Importar ${svgSeta}</a>
-        </div>
-      </div>
+      <div class="fx-vazio"><h3>Sua wishlist começa no que você ouve.</h3><p>Importe suas playlists e a Hilla monta a lista do que comprar, por prioridade.</p><a href="importar.html">Ir para Importar</a></div>
     </div>`;
   }
   html += `</div>`;

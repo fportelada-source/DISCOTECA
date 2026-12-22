@@ -3,7 +3,7 @@
 // que apresenta a novidade). Precisa de API_URL e apiFetch da página.
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const CORES = ['#E8C87A', '#7AB8D8', '#A78BFA', '#8FBF8A', '#d98f6b', '#C9A24C'];
+  const CORES = ['#FF2F3D', '#7AB8D8', '#A78BFA', '#8FBF8A', '#d98f6b', '#FF2F3D'];
   const logado = () => { try { return !!localStorage.getItem('discoteca_session_token'); } catch (e) { return false; } };
   const api = (rota, op) => apiFetch(API_URL + rota, op || {}).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j)).catch(e => Promise.reject(e)));
 
@@ -264,7 +264,7 @@
     .am-pop-tx { font-size: 14.5px; line-height: 1.6; opacity: .65; margin: 0; }
     .am-pop-lista { list-style: none; margin: 18px 0 0; padding: 0 26px; display: grid; gap: 14px; }
     .am-pop-lista li { display: flex; gap: 14px; align-items: flex-start; }
-    .am-pop-lista .ic { width: 36px; height: 36px; border-radius: 10px; background: rgba(201,162,76,.12); color: var(--terracotta); display: grid; place-items: center; flex-shrink: 0; }
+    .am-pop-lista .ic { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,47,61,.12); color: var(--terracotta); display: grid; place-items: center; flex-shrink: 0; }
     .am-pop-lista b { display: block; font-size: 14.5px; }
     .am-pop-lista span { font-size: 13px; opacity: .6; }
     .am-pop-rod { display: flex; gap: 10px; padding: 22px 26px 26px; }

@@ -63,7 +63,7 @@
   const UNIDADE_UM = { mes_completo: 'mês completo' };
   const unidadeDe = (id, n, unid) => (Number(n) === 1 && UNIDADE_UM[id]) ? UNIDADE_UM[id] : unid;
   const RARIDADE = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', lendaria: 'Lendária', platina: 'Platina' };
-  const COR = { comum: '#9A9A9A', incomum: '#D0D0D0', rara: '#C9A24C', lendaria: '#E39A2E', platina: '#CFE6FF' };
+  const COR = { comum: '#9A9A9A', incomum: '#D0D0D0', rara: '#FF2F3D', lendaria: '#E39A2E', platina: '#CFE6FF' };
   const UNIDADE = { colecao_crescente: 'itens', mestre_do_vinil: 'vinis', mestre_do_cd: 'CDs', mestre_do_cassete: 'cassetes', mestre_do_dvd: 'DVDs',
     completista: 'artistas completos', superfa: 'discos do mesmo artista', mago_da_wishlist: 'itens da wishlist na prateleira', a_caca: 'itens na wishlist',
     vintage: 'anos', ao_vivo: 'álbuns ao vivo', trilha_sonora: 'trilhas sonoras', coletanista: 'coletâneas', viajante_do_tempo: 'décadas',
@@ -82,10 +82,10 @@
     .cq-selo::before { content: ""; position: absolute; inset: 7px; border-radius: 14px; border: 1px solid currentColor; opacity: 0.35; pointer-events: none; }
     .cq-selo::after { content: ""; position: absolute; inset: 12px; border-radius: 10px; border: 0.8px solid rgba(240, 240, 240, 0.12); pointer-events: none; }
     .cq-selo.incomum { --cq: #D0D0D0; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6); }
-    .cq-selo.rara { --cq: #C9A24C; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 18px rgba(201, 162, 76, 0.12); }
+    .cq-selo.rara { --cq: #FF2F3D; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 18px rgba(255, 47, 61, 0.12); }
     .cq-selo.lendaria { --cq: #E39A2E; border-width: 1.8px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 26px rgba(227, 154, 46, 0.22), inset 0 0 10px rgba(227, 154, 46, 0.22); }
     .cq-selo.platina { --cq: #EAF4FF; overflow: hidden; border: 2px solid transparent;
-      background: radial-gradient(120% 90% at 50% 0%, #24242c, #121216 65%) padding-box, conic-gradient(from var(--cq-ang), #9FE7F5, #F3F1FF, #F5C2E8, #C9A24C, #A9C8FF, #9FE7F5) border-box;
+      background: radial-gradient(120% 90% at 50% 0%, #24242c, #121216 65%) padding-box, conic-gradient(from var(--cq-ang), #9FE7F5, #F3F1FF, #F5C2E8, #FF2F3D, #A9C8FF, #9FE7F5) border-box;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.9), 0 0 36px rgba(170, 210, 255, 0.32), 0 0 70px rgba(245, 194, 232, 0.16); animation: cqGira 6s linear infinite; }
     .cq-selo.platina svg { stroke: url(#cqHolo); filter: drop-shadow(0 0 6px rgba(200, 230, 255, 0.55)); position: relative; z-index: 1; }
     .cq-selo.platina .cq-rotulo, .cq-selo.platina .cq-meta { position: relative; z-index: 1; }

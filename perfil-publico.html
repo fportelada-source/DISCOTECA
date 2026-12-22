@@ -12,7 +12,7 @@
   <link href="fonts.css?v=1" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=41" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="theme-color" content="#0A0A09" />
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=4" />
@@ -23,16 +23,16 @@
   <link rel="stylesheet" href="amigos.css?v=3" />
   <style>
     .p2-cv { position: relative; }
-    .rar-selo { position: absolute; left: 6px; bottom: 6px; z-index: 2; font: 700 9px 'Inter', sans-serif; letter-spacing: 1px; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; line-height: 1.2; }
-    .rar-raro { border: 1px solid #C9A24C; color: #D9B968; background: rgba(16,16,16,.85); }
-    .rar-muito_raro { border: 1px solid #C9A24C; color: #E6C877; background: #3a301a; }
-    .rar-rarissimo { background: linear-gradient(90deg,#E6C877,#A9843A); color: #101010; }
+    .rar-selo { position: absolute; left: 6px; bottom: 6px; z-index: 2; font: 700 9px 'Barlow', sans-serif; letter-spacing: 1px; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; line-height: 1.2; }
+    .rar-raro { border: 1px solid #FF2F3D; color: #F2F1EE; background: rgba(16,16,16,.85); }
+    .rar-muito_raro { border: 1px solid #FF2F3D; color: #F2F1EE; background: #2a1214; }
+    .rar-rarissimo { background: #E01324; color: #101010; }
   </style>
   <style>
     /* Perfil público enxuto (09/11/2026) */
     .pp-page { max-width: 1180px; padding: 22px 16px 60px; }
     .p2-topo { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; }
-    .p2-av { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #111; background: linear-gradient(135deg, #E8C87A, #9E7A2E); }
+    .p2-av { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #111; background: linear-gradient(135deg, #FF2F3D, #9E7A2E); }
     .p2-av img { width: 100%; height: 100%; object-fit: cover; }
     .p2-nome { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
     .p2-titulo { font-size: 12.5px; font-weight: 600; color: var(--terracotta); margin-top: 3px; }
@@ -136,6 +136,7 @@
       .p2-cv { border-radius: 8px; }
     }
   </style>
+  <link rel="stylesheet" href="identidade/identidade.css?v=1">
 </head>
 <body>
 
@@ -143,7 +144,7 @@
     <div style="text-align:center; padding:80px 20px; opacity:0.4; font-size:13px;">Carregando perfil...</div>
   </div>
 
-  <footer class="app-footer app-footer-min"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo">hi<span>ll</span>a</div></div><p>Tudo que vale guardar. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#C9A24C;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="novidades.html">Novidades</a> · <a href="guias/">Guias</a> · <a href="academy.html">Academy</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></footer>
+  <footer class="app-footer app-footer-min"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></div></div><p>Coleção não é enfeite. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#FF2F3D;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="novidades.html">Novidades</a> · <a href="guias/">Guias</a> · <a href="academy.html">Academy</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></footer>
 
   <script>
     const API_URL = 'https://fportelada.pythonanywhere.com';
@@ -333,7 +334,7 @@ function apiFetch(url, opcoes = {}) {
       ppUserId = (userId || '').replace(/[^0-9]/g, '');
       if (!userId) {
         document.getElementById('perfil-content').innerHTML =
-          `<div style="text-align:center; padding:80px 20px;">Perfil não especificado. Use o link com <code>?id=</code>.</div>`;
+          `<div class="fx-nf"><div class="eb">NÃO ENCONTRADO</div><h1>Não achei<br><span>esse perfil.</span></h1><div class="mao">ou ele ficou privado.</div><p>O link pode estar errado, ou a pessoa fechou o perfil.</p><a href="index.html">Voltar ao início</a></div>`;
         return;
       }
       apiFetch(API_URL + `/perfil/${userId}`)
@@ -348,7 +349,7 @@ function apiFetch(url, opcoes = {}) {
         .catch(err => {
           try { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); } catch (e) {}
           document.getElementById('perfil-content').innerHTML =
-            `<div style="text-align:center; padding:80px 20px;">${err.message || 'Erro ao carregar perfil'}</div>`;
+            `<div class="fx-nf"><div class="eb">NÃO ENCONTRADO</div><h1>Não achei<br><span>esse perfil.</span></h1><div class="mao">ou ele ficou privado.</div><p>O link pode estar errado, ou a pessoa fechou o perfil.</p><a href="index.html">Voltar ao início</a></div>`;
         });
     }
 

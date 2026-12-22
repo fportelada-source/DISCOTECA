@@ -112,7 +112,7 @@
           </button>
         </div>
         <div class="onb-corpo">
-          <h2 class="onb-intro" id="onbTitulo">Bem-vindo à Hilla · Tudo que vale guardar.</h2>
+          <h2 class="onb-intro" id="onbTitulo">Bem-vindo à Hilla. Música que você pode pegar.</h2>
           <div class="onb-grade">
             ${PASSOS.map(p => `
               <section class="onb-topico" aria-label="${p.n} — ${p.pergunta}">

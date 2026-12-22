@@ -17,38 +17,38 @@
 
   const css = document.createElement('style');
   css.textContent = `
-    .rar-selo { display: inline-block; font: 700 10px 'Inter', sans-serif; letter-spacing: 1.1px; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
-    .rar-raro { border: 1.2px solid #C9A24C; color: #D9B968; background: rgba(16,16,16,.88); }
-    .rar-muito_raro { border: 1.2px solid #C9A24C; color: #E6C877; background: #3a301a; }
-    .rar-rarissimo { background: linear-gradient(90deg,#E6C877,#A9843A); color: #101010; }
+    .rar-selo { display: inline-block; font: 700 10px 'Barlow', sans-serif; letter-spacing: 1.1px; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
+    .rar-raro { border: 1.2px solid #FF2F3D; color: #F2F1EE; background: rgba(16,16,16,.88); }
+    .rar-muito_raro { border: 1.2px solid #FF2F3D; color: #F2F1EE; background: #2a1214; }
+    .rar-rarissimo { background: #E01324; color: #F2F1EE; }
     .album-card .art { position: relative; }
     .album-card .rar-selo.na-capa { position: absolute; left: 8px; bottom: 8px; z-index: 3; }
-    #formatPills .pill.pill-raros { border-color: #C9A24C; color: #E6C877; opacity: 1; display: inline-flex; align-items: center; gap: 6px; }
-    #formatPills .pill.pill-raros.active { background: #C9A24C; color: #101010; }
-    #formatPills .pill.pill-raros i { font-style: normal; font-size: 11px; background: #101010; color: #E6C877; border-radius: 999px; padding: 0 7px; }
+    #formatPills .pill.pill-raros { border-color: #FF2F3D; color: #F2F1EE; opacity: 1; display: inline-flex; align-items: center; gap: 6px; }
+    #formatPills .pill.pill-raros.active { background: #E01324; color: #F2F1EE; }
+    #formatPills .pill.pill-raros i { font-style: normal; font-size: 11px; background: #101010; color: #F2F1EE; border-radius: 999px; padding: 0 7px; }
     .rar-view { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
     .rar-view .rar-col { flex: 1 1 520px; min-width: 0; }
     .rar-view .rar-lado { flex: 0 1 360px; min-width: 260px; }
-    .rar-sec { font: 600 12px 'Inter', sans-serif; letter-spacing: 2.5px; color: #C9A24C; margin: 8px 0 12px; text-transform: uppercase; }
+    .rar-sec { font: 600 12px 'Barlow', sans-serif; letter-spacing: 2.5px; color: #FF2F3D; margin: 8px 0 12px; text-transform: uppercase; }
     .rar-intro { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 16px; max-width: 640px; }
     .rar-pode { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
     .rar-pode .cv { width: 48px; height: 48px; border-radius: 8px; background: #1f1d1a center/cover; flex: none; }
     .rar-pode b { display: block; font-size: 14px; }
     .rar-pode span { font-size: 12px; color: var(--ink-soft); }
-    .rar-pode .ir { margin-left: auto; font-weight: 600; font-size: 13px; color: #D9B968; }
+    .rar-pode .ir { margin-left: auto; font-weight: 600; font-size: 13px; color: #F2F1EE; }
     .rar-fonte { font-size: 12px; color: #777; margin: 14px 0 36px; }
     .rar-vazio { color: var(--ink-soft); font-size: 14px; line-height: 1.5; padding: 20px 0; }
     .rar-box { margin: 0 0 14px; background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; padding: 14px 16px; }
-    .rar-box.convite { border-color: rgba(201,162,76,.45); }
+    .rar-box.convite { border-color: rgba(255,47,61,.45); }
     .rar-box .lin { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--card-line); font-size: 14px; color: #cfcac2; }
     .rar-box .lin:last-of-type { border-bottom: 0; }
     .rar-box .lin b { color: var(--paper); }
     .rar-box .tt { font-weight: 700; font-size: 15px; margin: 8px 0 2px; }
     .rar-box .ds { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
     .rar-box .nota { font-size: 12px; color: #777; margin-top: 8px; }
-    .rar-box .nota a { color: #D9B968; }
-    .rar-btn { display: block; width: 100%; text-align: center; font: 600 14px 'Inter', sans-serif; padding: 11px; border-radius: 10px; margin-top: 10px; cursor: pointer; border: 1px solid #3a3a3a; background: transparent; color: var(--paper); }
-    .rar-btn.prim { background: #C9A24C; border-color: #C9A24C; color: #101010; }
+    .rar-box .nota a { color: #F2F1EE; }
+    .rar-btn { display: block; width: 100%; text-align: center; font: 600 14px 'Barlow', sans-serif; padding: 11px; border-radius: 10px; margin-top: 10px; cursor: pointer; border: 1px solid #3a3a3a; background: transparent; color: var(--paper); }
+    .rar-btn.prim { background: #E01324; border-color: #E01324; color: #F2F1EE; }
     .rar-btn:disabled { opacity: .6; cursor: wait; }
     .rar-lista { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; padding: 16px; }
     .rar-lista .caixa { background: #151413; border: 1px solid var(--card-line); border-radius: 16px; width: 100%; max-width: 520px; max-height: 80vh; display: flex; flex-direction: column; }
@@ -57,7 +57,7 @@
     .rar-lista .cab button { background: none; border: 0; color: var(--ink-soft); font-size: 22px; cursor: pointer; line-height: 1; }
     .rar-lista .corpo { overflow: auto; padding: 6px 10px 12px; }
     .rar-lista .dica { font-size: 12.5px; color: var(--ink-soft); padding: 8px 8px 4px; line-height: 1.45; }
-    .rar-lista .ed { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--card-line); color: var(--paper); padding: 11px 8px; cursor: pointer; font: 400 14px 'Inter', sans-serif; }
+    .rar-lista .ed { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--card-line); color: var(--paper); padding: 11px 8px; cursor: pointer; font: 400 14px 'Barlow', sans-serif; }
     .rar-lista .ed:hover { background: rgba(255,255,255,.03); }
     .rar-lista .ed small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
   `;

@@ -433,7 +433,7 @@ function apiFetch(url, opcoes = {}) {
     h += '</div></div>';
 
     // Jornada
-    h += '<div class="section"><div class="section-head"><h2>Sua jornada pelo ' + CFG.nome + '</h2><span class="muted num" style="font-size:14px">' + feitas + '/' + TOTAL + '</span></div><div class="journey">';
+    h += '<div class="section"><div class="section-head"><h2>Sua jornada ' + (/^MPB$/i.test(CFG.nome) ? 'pela' : 'pelo') + ' ' + CFG.nome + '</h2><span class="muted num" style="font-size:14px">' + feitas + '/' + TOTAL + '</span></div><div class="journey">';
     MODULOS.forEach(m => {
       const as = AULAS.filter(a => a.m === m.n), done = as.filter(a => S.concluidas[a.n]).length;
       h += '<div class="jmod"><div class="mt"><div class="eyebrow">Módulo ' + m.n + '</div><h4>' + m.t + '</h4><p>' + m.p + '</p></div><div class="jnodes">' +

@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aniversário do disco — Hilla</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="theme-color" content="#0A0A09" />
   <link rel="icon" href="favicon.ico?v=4" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
@@ -29,10 +29,11 @@
     .an-btn2 { display: block; width: 100%; background: none; color: var(--paper); font: inherit; font-size: 15px; border: 1px solid var(--card-line); border-radius: 999px; padding: 12px; margin: 10px 0; cursor: pointer; }
     .an-erro { color: var(--ink-soft); padding: 40px 0; }
   </style>
+  <link rel="stylesheet" href="identidade/identidade.css?v=1">
 </head>
 <body>
   <header class="app-nav">
-          <a href="index.html" class="app-nav-logo" aria-label="Hilla — Início">hi<span>ll</span>a</a>
+          <a href="index.html" class="app-nav-logo" aria-label="Hilla — Início"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></a>
           <nav class="app-nav-links" aria-label="Navegação principal">
             <a href="index.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="lbl">Início</span></a>
             <a href="colecao.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Prateleira</span></a>
@@ -49,7 +50,7 @@
         </header>
 
   <div class="app-main an-pg" id="anConteudo"><div class="an-erro">Carregando…</div></div>
-  <footer class="app-footer app-footer-min"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo">hi<span>ll</span>a</div></div><p>Tudo que vale guardar. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#C9A24C;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="novidades.html">Novidades</a> · <a href="guias/">Guias</a> · <a href="academy.html">Academy</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></footer>
+  <footer class="app-footer app-footer-min"><div class="app-footer-marca"><img class="app-footer-drupa" src="simbolo-mini.svg" width="24" height="24" alt="" aria-hidden="true"><div class="app-nav-logo"><img class="hl-drupa" src="identidade/drupa.svg" alt="" width="32" height="32"><span>HILLA<b>/</b></span></div></div><p>Coleção não é enfeite. <span style="color:#444" aria-hidden="true">·</span> <a href="https://www.instagram.com/hilla.app/" target="_blank" rel="noopener" style="color:#FF2F3D;text-decoration:none" aria-label="Hilla no Instagram">@hilla.app</a></p><p class="app-footer-legal"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="novidades.html">Novidades</a> · <a href="guias/">Guias</a> · <a href="academy.html">Academy</a></p><p class="app-footer-legal">Dados de discos: <a href="https://www.discogs.com/">Discogs</a> · <a href="https://www.last.fm/">Last.fm</a> · Spotify. Sem afiliação.</p></footer>
 
   <script>
 const API_URL = 'https://fportelada.pythonanywhere.com';
@@ -72,21 +73,21 @@ function apiFetch(url, opcoes = {}) {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const id = parseInt(new URLSearchParams(location.search).get('id'), 10);
-  if (!id) { el.innerHTML = '<div class="an-erro">Disco não encontrado.</div>'; return; }
+  if (!id) { el.innerHTML = '<div class="fx-nf"><div class="eb">NÃO ENCONTRADO</div><h1>Esse disco<br><span>não está aqui.</span></h1><div class="mao">talvez tenha saído da prateleira.</div><p>O link pode estar errado, ou o disco foi removido da prateleira.</p><a href="colecao.html">Ver minha prateleira</a></div>'; return; }
   apiFetch(API_URL + '/aniversario/' + id).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     const [a, m, dia] = d.data_original.split('-').map(Number);
     const anosTxt = d.anos + (d.anos === 1 ? ' ano' : ' anos');
     el.innerHTML = `<div class="an-eye">${d.hoje ? 'Aniversário na sua prateleira' : 'Disco da sua prateleira'}</div>
       <div class="an-capa" id="anCapa" role="img" aria-label="Capa de ${esc(d.album)}"></div>
       <h1>${esc(anosTxt)}</h1>
-      <h2>${esc(d.album)} · ${esc(d.artista)}</h2>
+      <h2 class="an-al">${esc(d.album)}</h2><div class="an-ar">${esc(d.artista)}</div>
       <p>Lançado em ${dia} de ${MESES[m - 1]} de ${a}.</p>
       <a class="an-btn" href="audicoes.html?ouvir=${d.id}">Registrar audição</a>
       <button type="button" class="an-btn2" id="anCompartilhar">Compartilhar</button>`;
     if (d.capa_url && /^https:\/\//.test(d.capa_url)) document.getElementById('anCapa').style.backgroundImage = `url("${d.capa_url.replace(/"/g, '%22')}")`;
     document.getElementById('anCompartilhar').addEventListener('click', () => window.DiscotecaCompartilhar.aniversario(d));
     document.title = `${anosTxt} de ${d.album} — Hilla`;
-  }).catch(() => { el.innerHTML = '<div class="an-erro">Não encontrei esse disco na sua prateleira.</div>'; });
+  }).catch(() => { el.innerHTML = '<div class="fx-nf"><div class="eb">NÃO ENCONTRADO</div><h1>Esse disco<br><span>não está aqui.</span></h1><div class="mao">talvez tenha saído da prateleira.</div><p>O link pode estar errado, ou o disco foi removido da prateleira.</p><a href="colecao.html">Ver minha prateleira</a></div>'; });
 })();
   </script>
   <script src="notificacoes.js?v=6"></script>

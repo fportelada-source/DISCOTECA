@@ -10,13 +10,13 @@
 .ha-lista{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:var(--card,#1A1A1A);border:1px solid var(--card-line,#282828);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45);max-height:min(320px,45vh);overflow-y:auto}
 .ha-it{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border:0;border-top:1px solid var(--card-line,#282828);background:none;color:var(--paper,#F0F0F0);text-align:left;font:inherit;cursor:pointer;min-height:48px}
 .ha-it:first-child{border-top:0}
-.ha-it:hover,.ha-it.ha-on{background:var(--terracotta-wash,rgba(201,162,76,.12))}
+.ha-it:hover,.ha-it.ha-on{background:var(--terracotta-wash,rgba(255,47,61,.12))}
 .ha-cv{width:34px;height:34px;border-radius:4px;flex-shrink:0;background:#262626 center/cover no-repeat;display:grid;place-items:center;color:#555;font-size:15px}
 .ha-tx{min-width:0;flex:1}
 .ha-tx b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ha-tx b em{font-style:normal;color:var(--terracotta,#C9A24C)}
+.ha-tx b em{font-style:normal;color:var(--terracotta,#FF2F3D)}
 .ha-tx span{display:block;font-size:12px;color:var(--ink-soft,#9a9a9a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ha-pill{font-size:10px;border:1px solid var(--terracotta,#C9A24C);color:var(--terracotta,#C9A24C);border-radius:99px;padding:2px 7px;white-space:nowrap;flex-shrink:0}
+.ha-pill{font-size:10px;border:1px solid var(--terracotta,#FF2F3D);color:var(--terracotta,#FF2F3D);border-radius:99px;padding:2px 7px;white-space:nowrap;flex-shrink:0}
 .ha-pill.ha-g{border-color:var(--card-line,#3a3a3a);color:var(--ink-soft,#9a9a9a)}
 .ha-est{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:48px;color:var(--ink-soft,#9a9a9a)}
 .ha-est .ha-cv{background:none}
@@ -106,7 +106,7 @@
       function estado(tipo) {
         itens = []; sel = -1;
         lista.innerHTML = tipo === 'buscando'
-          ? '<div class="ha-est" role="status"><span class="ha-cv"><svg class="ha-gira" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#3a3a3a" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#C9A24C" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ha-tx"><b>Buscando a discografia...</b><span>Leva alguns segundos</span></span></div>'
+          ? '<div class="ha-est" role="status"><span class="ha-cv"><svg class="ha-gira" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#3a3a3a" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#FF2F3D" stroke-width="3" stroke-linecap="round"/></svg></span><span class="ha-tx"><b>Buscando a discografia...</b><span>Leva alguns segundos</span></span></div>'
           : '<div class="ha-est ha-vazio" role="status"><span class="ha-cv">?</span><span class="ha-tx"><b>Nenhum disco encontrado</b><span>Pode digitar o nome normalmente</span></span></div>';
         lista.hidden = false; input.setAttribute('aria-expanded', 'false');
       }

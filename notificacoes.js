@@ -15,7 +15,7 @@
     .sino-wrap { position: relative; }
     #sinoBtn { position: relative; background: transparent; cursor: pointer; }
     #sinoBtn .sino-cont { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px;
-      background: var(--terracotta); color: var(--ink); font: 700 10px 'Inter', sans-serif; display: none; align-items: center; justify-content: center; }
+      background: var(--terracotta); color: var(--ink); font: 700 10px 'Barlow', sans-serif; display: none; align-items: center; justify-content: center; }
     #sinoPainel { position: absolute; top: calc(100% + 10px); right: 0; width: 360px; max-height: min(520px, 75vh); overflow-y: auto; z-index: 60;
       background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.8); display: none; }
     #sinoPainel.aberto { display: block; animation: sinoEntra 0.18s ease both; }
@@ -25,7 +25,7 @@
     .sino-topo span { font-size: 11.5px; opacity: 0.45; }
     .sino-item { display: flex; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--card-line); }
     .sino-item:last-child { border-bottom: none; }
-    .sino-item.nova { background: rgba(201, 162, 76, 0.06); }
+    .sino-item.nova { background: rgba(255,47,61, 0.06); }
     .sino-ico { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       background: var(--terracotta-wash); color: var(--terracotta); }
     .sino-corpo { flex: 1; min-width: 0; }

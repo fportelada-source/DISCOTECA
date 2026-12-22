@@ -23,7 +23,7 @@
 // CACHE_NAME tem número de versão — se algum dia mudar o que entra
 // no "esqueleto" (nova página, etc.), sobe esse número, igual já
 // fazemos com style.css?v=N.
-const CACHE_NAME = 'discoteca-shell-v24';
+const CACHE_NAME = 'discoteca-shell-v25';
 
 const PAGINAS_HTML = [
   './index.html',
@@ -154,7 +154,8 @@ self.addEventListener('fetch', (evento) => {
 
 
 // ===== Notificações push (Seu mês, lançamentos, conquistas...) =====
-// O servidor manda {titulo, texto, url, tag}. Tocar abre a tela certa.
+// O servidor manda {titulo, texto, url, tag} e, no Em transporte, acoes:
+// [{action, title, url}] (Chegou / Ainda não). Tocar abre a tela certa.
 self.addEventListener('push', (evento) => {
   let d = {};
   try { d = evento.data ? evento.data.json() : {}; } catch (e) { d = { texto: evento.data && evento.data.text() }; }
@@ -163,13 +164,16 @@ self.addEventListener('push', (evento) => {
     icon: './icon-192.png',
     badge: './favicon-32.png',
     tag: d.tag || 'hilla',
-    data: { url: d.url || './index.html' }
+    actions: Array.isArray(d.acoes) ? d.acoes.slice(0, 2).map(a => ({ action: a.action, title: a.title })) : [],
+    data: { url: d.url || './index.html', acoes: Array.isArray(d.acoes) ? d.acoes : [] }
   }));
 });
 
 self.addEventListener('notificationclick', (evento) => {
   evento.notification.close();
-  const alvo = (evento.notification.data && evento.notification.data.url) || './index.html';
+  const dados = evento.notification.data || {};
+  const acao = evento.action && (dados.acoes || []).find(a => a.action === evento.action);
+  const alvo = (acao && acao.url) || dados.url || './index.html';
   evento.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((janelas) => {
       for (const j of janelas) {

@@ -1450,7 +1450,7 @@ function renderRecomendacoes(dados) {
       const it = (recomendacoes || []).find(r => String(r.id) === String(id));
       if (!it || !window.HillaNav) return;
       HillaNav.menu('Opções', [
-        { ic: 'check', nome: 'Comprei', sub: 'Move para a prateleira', acao: () => comprarWishlist(it) },
+        { ic: 'check', nome: 'Comprei', sub: 'Já chegou ou está a caminho', acao: () => comprarWishlist(it) },
         { ic: 'editar', nome: 'Editar', sub: 'Prioridade, artista e álbum', acao: () => abrirEditTier(String(it.id), it.artista || '', it.album || '', it.tier || 'A') },
         { ic: 'lixo', nome: 'Remover', perigo: true, acao: () => removerWishlistComDesfazer(it) }
       ]);
@@ -1461,6 +1461,14 @@ function renderRecomendacoes(dados) {
       document.querySelectorAll(`[data-wid="${id}"]`).forEach(el => { el.style.display = esconder ? 'none' : ''; });
     }
     function comprarWishlist(it) {
+      // Comprei: já chegou (vai pra prateleira) ou está a caminho (Em transporte)
+      if (window.HillaTransporte) {
+        HillaTransporte.comprei(it, () => comprarJaChegou(it), () => carregarDados());
+        return;
+      }
+      comprarJaChegou(it);
+    }
+    function comprarJaChegou(it) {
       esconderItemWishlist(it.id, true);
       apiFetch(API_URL + `/marcar_como_tenho/${it.id}`, { method: 'POST' })
         .then(r => r.json())
@@ -1693,10 +1701,11 @@ function renderRecomendacoes(dados) {
     </div>
   </div>
 
-  <script src="notificacoes.js?v=6"></script>
+  <script src="transporte.js?v=1"></script>
+  <script src="notificacoes.js?v=7"></script>
   <script src="navegacao.js?v=2"></script>
-  <script src="autocomplete.js?v=4"></script>
-  <script src="amigos.js?v=3"></script>
+  <script src="autocomplete.js?v=5"></script>
+  <script src="amigos.js?v=4"></script>
   <script>if (window.HillaAmigos) HillaAmigos.alertaWishlist(document.getElementById('amigosAlerta'));</script>
   <script>HillaAuto.ligar({ artista: document.getElementById('wish-artista'), album: document.getElementById('wish-album') });</script>
   <script src="compartilhar.js?v=16"></script>

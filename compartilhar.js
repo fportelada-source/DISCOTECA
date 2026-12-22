@@ -12,7 +12,7 @@
    ================================================================ */
 (function () {
   const API = (typeof API_URL !== 'undefined') ? API_URL : 'https://fportelada.pythonanywhere.com';
-  const OURO = '#C9A24C', FUNDO = '#101010', TEXTO = '#F0F0F0';
+  const OURO = '#FF2F3D', FUNDO = '#0A0A09', TEXTO = '#F2F1EE';   // OURO virou o vermelho da marca nova (nome mantido)
   const FORMATOS = { post: [1080, 1350], story: [1080, 1920] };
 
   const SVG = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 18}" height="${w || 18}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -31,38 +31,38 @@
     #shOverlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px; }
     #shOverlay.aberto { display: flex; }
-    .sh-modal { width: 100%; max-width: 380px; max-height: calc(100vh - 32px); overflow-y: auto; background: #151515; border: 1px solid #252525; border-radius: 20px;
-      padding: 22px 22px 18px; box-shadow: 0 32px 80px rgba(0,0,0,0.9); font-family: 'Inter', sans-serif; color: ${TEXTO}; box-sizing: border-box; }
+    .sh-modal { width: 100%; max-width: 380px; max-height: calc(100vh - 32px); overflow-y: auto; background: #141414; border: 1px solid #2A2A2A; border-radius: 0;
+      padding: 22px 22px 18px; box-shadow: 0 32px 80px rgba(0,0,0,0.9); font-family: 'Barlow', sans-serif; color: ${TEXTO}; box-sizing: border-box; }
     .sh-topo { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-    .sh-titulo { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .sh-titulo { font: 400 24px 'Anton', sans-serif; text-transform: uppercase; letter-spacing: .01em; }
     .sh-sub { font-size: 12px; color: #8A8A8A; margin-top: 2px; }
-    .sh-fechar { background: transparent; border: 0; color: #8A8A8A; cursor: pointer; padding: 4px; border-radius: 8px; display: flex; }
+    .sh-fechar { background: transparent; border: 0; color: #8A8A8A; cursor: pointer; padding: 4px; border-radius: 0; display: flex; }
     .sh-fechar:hover { color: ${TEXTO}; }
-    .sh-previa { background: #0f0f0f; border: 1px solid #222; border-radius: 14px; overflow: hidden; margin-bottom: 14px; display: flex; justify-content: center; }
+    .sh-previa { background: #0f0f0f; border: 1px solid #222; border-radius: 0; overflow: hidden; margin-bottom: 14px; display: flex; justify-content: center; }
     .sh-previa img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: contain; }
     .sh-previa.carregando { min-height: 240px; align-items: center; color: #6a6a6a; font-size: 12px; }
     .sh-linha { display: flex; gap: 6px; margin-bottom: 12px; }
-    .sh-opc { flex: 1; background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 9px 10px; font: 500 12px 'Inter', sans-serif; color: #8A8A8A;
+    .sh-opc { flex: 1; background: #0f0f0f; border: 1px solid #222; border-radius: 0; padding: 9px 10px; font: 500 12px 'Barlow', sans-serif; color: #8A8A8A;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .sh-opc[aria-pressed="true"] { border-color: ${OURO}; color: ${OURO}; background: rgba(201,162,76,0.06); }
+    .sh-opc[aria-pressed="true"] { border-color: ${OURO}; color: ${OURO}; background: rgba(255,47,61,0.06); }
     .sh-opc:disabled { opacity: 0.35; cursor: default; }
     .sh-canais { display: flex; gap: 8px; margin-bottom: 14px; }
-    .sh-canal { flex: 1; background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 12px; display: flex; align-items: center; justify-content: center;
+    .sh-canal { flex: 1; background: #0f0f0f; border: 1px solid #222; border-radius: 0; padding: 12px; display: flex; align-items: center; justify-content: center;
       color: #8A8A8A; cursor: pointer; min-height: 44px; }
     .sh-canal:hover { border-color: #3a3a3a; color: ${TEXTO}; }
     .sh-canal:disabled { opacity: 0.3; cursor: default; }
     .sh-acoes { display: flex; gap: 10px; }
-    .sh-btn { flex: 1; padding: 11px; border-radius: 12px; font: 600 13px 'Inter', sans-serif; cursor: pointer; border: none; display: flex; align-items: center;
+    .sh-btn { flex: 1; padding: 11px; border-radius: 0; font: 600 13px 'Barlow', sans-serif; cursor: pointer; border: none; display: flex; align-items: center;
       justify-content: center; gap: 6px; min-height: 44px; }
     .sh-btn.sec { background: transparent; border: 1px solid #2a2a2a; color: #8A8A8A; flex: 0.6; }
     .sh-btn.sec:hover { color: ${TEXTO}; border-color: #3a3a3a; }
-    .sh-btn.pri { background: ${OURO}; color: #101010; }
+    .sh-btn.pri { background: #E01324; color: #F2F1EE; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
     .sh-btn.pri:hover { opacity: 0.92; }
-    .sh-editar { margin: 12px auto 0; background: transparent; border: 0; font: 500 11px 'Inter', sans-serif; color: #6a6a6a; display: flex; align-items: center;
+    .sh-editar { margin: 12px auto 0; background: transparent; border: 0; font: 500 11px 'Barlow', sans-serif; color: #6a6a6a; display: flex; align-items: center;
       justify-content: center; gap: 5px; cursor: pointer; padding: 6px; }
     .sh-editar:hover { color: #b0b0b0; }
     .sh-msg { font-size: 12px; text-align: center; min-height: 16px; margin-top: 8px; color: #b0b0b0; }
-    .sh-aviso { font-size: 12px; line-height: 1.45; color: #d9c08a; background: rgba(201,162,76,0.07); border: 1px solid rgba(201,162,76,0.25); border-radius: 10px;
+    .sh-aviso { font-size: 12px; line-height: 1.45; color: #F2F1EE; background: rgba(255,47,61,0.07); border: 1px solid rgba(255,47,61,0.3); border-radius: 0;
       padding: 9px 11px; margin-bottom: 12px; }
     .sh-modal button:focus-visible { outline: 2px solid ${OURO}; outline-offset: 2px; }
     .sh-botao-abrir { display: inline-flex; align-items: center; gap: 6px; }
@@ -123,7 +123,7 @@
     return img;
   }
   async function fontesProntas() {
-    try { await Promise.all(['900 40px Inter', '800 40px Inter', '700 40px Inter', '500 40px Inter', '400 40px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all(['400 40px Anton', '700 40px Caveat', '700 40px Barlow', '600 40px Barlow', '500 40px Barlow', '400 40px Barlow'].map(f => document.fonts.load(f))); } catch (e) {}
   }
   function cobrir(ctx, img, x, y, w, h) {   // object-fit: cover
     const r = Math.max(w / img.width, h / img.height), iw = img.width * r, ih = img.height * r;
@@ -460,6 +460,301 @@
     logoHilla(ctx, W / 2, urlY, 34 * k, 'center', '#5a5a5a', null, '.com.br');
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   }
+  // ================================================================
+  // Identidade nova (01/01/2027): as imagens seguem os modelos aprovados em 14/12
+  // (preto, degradê vermelho no topo, Anton, Barlow, letra à mão Caveat,
+  // tag no canto, rodapé HILLA.COM.BR) e o pôster Minha prateleira (17/12).
+  // ================================================================
+  const N = { fundo: '#0A0A09', texto: '#F2F1EE', suave: '#A5A39D', apagado: '#8A8984', linha: '#2A2A2A', cartao: '#141414',
+              vermelho: '#FF2F3D', botao: '#E01324', creme: '#F2F1EE' };
+  let drupaImg = null;
+  async function drupa() {
+    if (drupaImg) return drupaImg;
+    drupaImg = await carregarImagem('identidade/drupa.svg');
+    return drupaImg;
+  }
+  function fundoNovo(ctx, W, H) {
+    ctx.fillStyle = N.fundo; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+    g.addColorStop(0, 'rgba(224,19,36,0.16)'); g.addColorStop(1, 'rgba(224,19,36,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.018)'; ctx.lineWidth = 2;
+    const ang = Math.tan((115 - 90) * Math.PI / 180);
+    for (let x = -H; x < W + H; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H * ang, H); ctx.stroke(); }
+    ctx.restore();
+  }
+  function logoNovo(ctx, x, y, img) {   // y = centro vertical
+    ctx.save();
+    if (img) ctx.drawImage(img, x, y - 35, 70, 70);
+    ctx.font = '400 58px Anton, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; espacar(ctx, 1);
+    const tx = x + (img ? 86 : 0);
+    ctx.fillStyle = N.texto; ctx.fillText('HILLA', tx, y + 2);
+    ctx.fillStyle = N.vermelho; ctx.fillText('/', tx + ctx.measureText('HILLA').width, y + 2);
+    ctx.restore();
+  }
+  function tagNovo(ctx, texto, xDir, y, vermelha) {   // y = centro vertical
+    ctx.save(); ctx.font = '400 30px Anton, sans-serif'; espacar(ctx, 1.8);
+    const t = texto.toUpperCase(), w = ctx.measureText(t).width + 36, h = 50;
+    if (vermelha) { ctx.fillStyle = N.botao; ctx.fillRect(xDir - w, y - h / 2, w, h); }
+    else { ctx.strokeStyle = N.texto; ctx.lineWidth = 2; ctx.strokeRect(xDir - w + 1, y - h / 2 + 1, w - 2, h - 2); }
+    ctx.fillStyle = vermelha ? '#fff' : N.texto; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText(t, xDir - w + 18, y + 2);
+    ctx.restore();
+  }
+  function rodapeNovo(ctx, W, yBase, direita, mao) {
+    ctx.save(); ctx.textBaseline = 'alphabetic';
+    ctx.font = '400 40px Anton, sans-serif'; espacar(ctx, 1.2); ctx.fillStyle = N.texto; ctx.textAlign = 'left';
+    ctx.fillText('HILLA.COM.BR', 80, yBase);
+    if (direita) {
+      ctx.textAlign = 'right'; ctx.fillStyle = N.vermelho;
+      if (mao) { ctx.font = '700 46px Caveat, cursive'; espacar(ctx, 0); }
+      ctx.fillText(direita, W - 80, yBase);
+    }
+    ctx.restore();
+  }
+  // título em Anton; partes com contorno: [['NA MIRA', false], ['DA AGULHA', true]]
+  function tituloNovo(ctx, linhas, x, y, tam, larg, cor) {
+    ctx.save(); ctx.font = `400 ${tam}px Anton, sans-serif`; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; espacar(ctx, tam * 0.005);
+    let yy = y;
+    for (const [t, contorno] of linhas) {
+      for (const l of quebrar(ctx, t.toUpperCase(), larg, 3)) {
+        if (contorno) { ctx.strokeStyle = N.texto; ctx.lineWidth = Math.max(2, tam / 34); ctx.strokeText(l, x, yy); }
+        else { ctx.fillStyle = cor || N.texto; ctx.fillText(l, x, yy); }
+        yy += tam * 1.06;
+      }
+    }
+    ctx.restore();
+    return yy;
+  }
+  function maoNovo(ctx, texto, x, y, tam, cor, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate((rot == null ? -3 : rot) * Math.PI / 180);
+    ctx.font = `700 ${tam}px Caveat, cursive`; ctx.fillStyle = cor || N.vermelho; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    ctx.fillText(texto, 0, 0); ctx.restore();
+  }
+  function linhaArt(ctx, texto, x, y, tam, larg) {
+    ctx.save(); ctx.font = `600 ${tam || 34}px Barlow, sans-serif`; espacar(ctx, (tam || 34) * 0.16); ctx.fillStyle = N.suave;
+    ctx.textBaseline = 'top'; ctx.fillText(quebrar(ctx, texto.toUpperCase(), larg || 920, 1)[0] || '', x, y); ctx.restore();
+  }
+  function capaOuNome(ctx, img, nome, x, y, w, h) {
+    ctx.fillStyle = '#1c1c1b'; ctx.fillRect(x, y, w, h);
+    if (img) cobrir(ctx, img, x, y, w, h);
+    else {
+      ctx.save(); ctx.fillStyle = N.apagado; ctx.font = `400 ${Math.max(20, w * 0.09)}px Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const ls = quebrar(ctx, (nome || '').toUpperCase(), w - 24, 4);
+      ls.forEach((l, j) => ctx.fillText(l, x + w / 2, y + h / 2 + (j - (ls.length - 1) / 2) * w * 0.11));
+      ctx.restore();
+    }
+    ctx.strokeStyle = N.linha; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  }
+  const topoY = story => story ? 260 + 35 : 64 + 35;
+  const baseY = (story, H) => H - (story ? 340 : 60);
+
+  // ---------- Audição ----------
+  function desenharAudicaoNova(ctx, W, H, a, img, opc, logo) {
+    const story = H / W > 1.5;
+    fundoNovo(ctx, W, H);
+    logoNovo(ctx, 80, topoY(story), logo); tagNovo(ctx, 'Ouvindo agora', W - 80, topoY(story), true);
+    const foto = !!opc.foto;
+    let iw = story ? 720 : (foto ? 520 : 640), ih = foto ? Math.round(iw * 1.25) : iw;
+    if (img && img.width && foto) { ih = Math.round(iw * Math.min(1.25, Math.max(0.75, img.height / img.width))); }
+    const iy = topoY(story) + 35 + (story ? 50 : 40);
+    capaOuNome(ctx, img, a.album, (W - iw) / 2, iy, iw, ih);
+    let y = iy + ih + (story ? 56 : 36);
+    y = tituloNovo(ctx, [[a.album || '', false]], 80, y, story ? 104 : 84, W - 160);
+    linhaArt(ctx, [a.artista, a.formato_txt].filter(Boolean).join(' · '), 80, y + 4);
+    rodapeNovo(ctx, W, baseY(story, H), (opc.data && a.data) ? dataCurta(a.data) : '');
+  }
+  // ---------- Wishlist ----------
+  function desenharWishlistNova(ctx, W, H, w, capas, logo) {
+    const story = H / W > 1.5;
+    fundoNovo(ctx, W, H);
+    logoNovo(ctx, 80, topoY(story), logo); tagNovo(ctx, 'Wishlist', W - 80, topoY(story));
+    let y = topoY(story) + 35 + (story ? 50 : 24);
+    y = tituloNovo(ctx, [['Na mira', false], ['da agulha', true]], 80, y, story ? 130 : 92, W - 160);
+    maoNovo(ctx, `o que falta na prateleira${w.usuario ? ' do ' + w.usuario : ''}.`, 86, y + 2, 64);
+    const g = story ? 290 : 220, gapX = Math.floor((920 - 3 * g) / 2), gapY = story ? 40 : 22;
+    const gy = y + 64 + (story ? 34 : 24);
+    for (let i = 0; i < 9; i++) {
+      const d = w.discos[i]; if (!d) break;
+      const x = 80 + (i % 3) * (g + gapX), yy = gy + Math.floor(i / 3) * (g + gapY);
+      capaOuNome(ctx, capas[i], d.album, x, yy, g, g);
+      if (d.tier) {
+        ctx.save(); ctx.font = '400 24px Anton, sans-serif'; const tw = ctx.measureText(d.tier).width + 24;
+        ctx.fillStyle = d.tier === 'S' ? N.botao : N.fundo; ctx.fillRect(x, yy, tw, 36);
+        ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(d.tier, x + 12, yy + 19); ctx.restore();
+      }
+    }
+    rodapeNovo(ctx, W, baseY(story, H), `${Math.min(9, w.discos.length)} DE ${w.total} ${w.total === 1 ? 'DISCO' : 'DISCOS'}`);
+  }
+  // ---------- Aniversário ----------
+  function desenharAniversarioNovo(ctx, W, H, d, img, logo) {
+    const story = H / W > 1.5;
+    fundoNovo(ctx, W, H);
+    logoNovo(ctx, 80, topoY(story), logo); tagNovo(ctx, 'Aniversário', W - 80, topoY(story));
+    const yN = topoY(story) + 60 + (story ? 40 : 20), tamN = story ? 360 : 280;
+    ctx.save(); ctx.font = `400 ${tamN}px Anton, sans-serif`; ctx.textBaseline = 'top'; ctx.fillStyle = N.vermelho;
+    const num = String(d.anos); ctx.fillText(num, 76, yN); const nw = ctx.measureText(num).width; ctx.restore();
+    const xr = 76 + nw + 40, tamA = story ? 140 : 104, baseNum = yN + tamN * 1.02;
+    maoNovo(ctx, 'faz hoje', xr, baseNum - tamA * 0.9 - 92, 78, N.vermelho, -3);
+    tituloNovo(ctx, [[d.anos === 1 ? 'ano' : 'anos', true]], xr, baseNum - tamA * 0.95, tamA, W - xr - 80);
+    const lado = story ? 460 : 420, cy = baseNum + (story ? 44 : 22);
+    capaOuNome(ctx, img, d.album, 80, cy, lado, lado);
+    let y = cy + lado + (story ? 40 : 26);
+    y = tituloNovo(ctx, [[d.album || '', false]], 80, y, story ? 90 : 70, W - 160);
+    linhaArt(ctx, [d.artista, d.data_extenso || (d.ano ? String(d.ano) : '')].filter(Boolean).join(' · '), 80, y + 4);
+    maoNovo(ctx, 'está na minha prateleira.', 86, y + 54, 60);
+    const h = new Date();
+    rodapeNovo(ctx, W, baseY(story, H), `${h.getDate()} ${MESES[h.getMonth()]} ${h.getFullYear()}`);
+  }
+  // ---------- Seu mês (recap) ----------
+  function caixaNova(ctx, x, y, w, h) {
+    ctx.fillStyle = N.botao; ctx.fillRect(x + 12, y + 12, w, h);
+    ctx.fillStyle = N.cartao; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = N.linha; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+  }
+  function rotuloNovo(ctx, t, x, y, larg) {
+    ctx.save(); ctx.font = '600 24px Barlow, sans-serif'; espacar(ctx, 3.8); ctx.fillStyle = N.suave; ctx.textBaseline = 'top';
+    ctx.fillText(quebrar(ctx, t.toUpperCase(), larg || 500, 1)[0] || '', x, y); ctx.restore();
+  }
+  function desenharRecapNovo(ctx, W, H, r, imgs, logo) {
+    const story = H / W > 1.5;
+    fundoNovo(ctx, W, H);
+    logoNovo(ctx, 80, topoY(story), logo); tagNovo(ctx, 'Meu mês', W - 80, topoY(story));
+    let y = topoY(story) + 35 + (story ? 40 : 24);
+    y = tituloNovo(ctx, [[r.nome_mes || '', false], ['em discos', true]], 80, y, story ? 140 : 110, W - 160);
+    const n = Math.min(imgs.length, 6), g = story ? 240 : 200, cols = 3, gap = Math.floor((920 - cols * g) / (cols - 1));
+    const my = y + (story ? 40 : 30) - 10;
+    const gapY = story ? 40 : 20;
+    for (let i = 0; i < n; i++) capaOuNome(ctx, imgs[i].img, imgs[i].album, 80 + (i % 3) * (g + gap), my + Math.floor(i / 3) * (g + gapY), g, g);
+    const linhasM = Math.ceil(n / 3) || 0;
+    const by = my + linhasM * g + Math.max(0, linhasM - 1) * gapY + (story ? 60 : 36);
+    const bw = Math.round((920 - 40) * 1.25 / 2.25), bh = 200;
+    caixaNova(ctx, 80, by, bw, bh);
+    const horas = r.horas >= 1 ? `${Math.round(r.horas)}H` : `${r.minutos || 0} MIN`;
+    ctx.save(); ctx.font = '400 120px Anton, sans-serif'; ctx.fillStyle = N.vermelho; ctx.textBaseline = 'top'; ctx.fillText(horas, 112, by + 22); ctx.restore();
+    rotuloNovo(ctx, r.horas >= 1 ? 'de disco ouvido' : 'de disco ouvido', 112, by + 150, bw - 60);
+    const rx = 80 + bw + 40, rw = 920 - bw - 40;
+    ctx.save(); ctx.textBaseline = 'top'; ctx.fillStyle = N.texto;
+    ctx.font = '400 64px Anton, sans-serif'; ctx.fillText(String(r.audicoes || 0), rx, by + 2);
+    rotuloNovo(ctx, `${r.audicoes === 1 ? 'audição' : 'audições'} em ${r.dias || 0} ${r.dias === 1 ? 'dia' : 'dias'}`, rx, by + 72, rw);
+    ctx.font = '400 52px Anton, sans-serif'; ctx.fillText(quebrar(ctx, ((r.artista && r.artista.nome) || '—').toUpperCase(), rw, 1)[0] || '', rx, by + 112);
+    rotuloNovo(ctx, 'artista do mês', rx, by + 172, rw);
+    ctx.restore();
+    rodapeNovo(ctx, W, baseY(story, H), String(r.ano || ''));
+  }
+
+  // ---------- Minha prateleira (pôster creme, aprovado 17/12; story 19/12) ----------
+  function retica(ctx, W, H) {   // retícula: pontos pretos bem leves, maiores no meio
+    ctx.save(); ctx.fillStyle = 'rgba(10,10,9,0.07)';
+    const passo = 9;
+    for (let y = 0; y < H; y += passo) for (let x = (y / passo) % 2 ? passo / 2 : 0; x < W; x += passo) {
+      const d = 1 - Math.min(1, Math.hypot(x - W * 0.55, y - H * 0.42) / (W * 0.8));
+      const r = 0.6 + 2.2 * d * d;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function desenharPrateleira(ctx, W, H, p, capaTop, logo) {
+    const story = H / W > 1.5;
+    ctx.fillStyle = N.creme; ctx.fillRect(0, 0, W, H);
+    // parede de texto: os discos da pessoa (nunca letra de música), ajustando a letra para preencher
+    const lista = p.discos || [], n = lista.length;
+    const fmt = n <= 120 ? (x => `${x.artista} — ${x.album}` + (x.ano ? ` (${x.ano})` : '')) : (x => `${(x.artista || '').toUpperCase()} ${x.album}`);
+    const altParede = story ? 1920 * 0.80 : 1350 * 0.70, largParede = W - 70;
+    let txt = lista.map(fmt).join(' · ') + ' · ';
+    if (n < 60) txt = txt + txt;
+    const medir = tam => {   // quantas linhas cabem com essa letra
+      ctx.font = `700 ${tam}px Barlow, sans-serif`;
+      return quebrar(ctx, txt, largParede, 999).length * tam * 1.04;
+    };
+    let lo = 11, hi = 60;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (medir(m) > altParede) hi = m; else lo = m; }
+    const tam = Math.min(47, Math.max(11, lo));
+    ctx.save();
+    ctx.font = `${tam <= 13 ? 600 : 700} ${tam}px Barlow, sans-serif`; ctx.fillStyle = 'rgba(224,19,36,0.9)'; ctx.textBaseline = 'top';
+    const linhas = quebrar(ctx, txt, largParede, Math.ceil(altParede / (tam * 1.04)) + 2);
+    const corte = story ? 1134 : 620, some = story ? 1361 : 710;   // a parede some antes do título (como no pôster aprovado)
+    linhas.forEach((l, i) => {
+      const y = -6 + i * tam * 1.04;
+      if (y > some) return;
+      ctx.globalAlpha = y < corte ? 0.9 : 0.9 * (1 - (y - corte) / (some - corte));
+      ctx.fillText(l, 40, y);
+    });
+    ctx.restore();
+    retica(ctx, W, H);
+    // disco: capa do mais ouvido + vinil saindo, com a capa no selo
+    ctx.save();
+    const ox = story ? 120 : 150, oy = story ? 560 : 250, esc = story ? 1.06 : 1;
+    ctx.translate(ox, oy); ctx.rotate(-7 * Math.PI / 180); ctx.scale(esc, esc);
+    const vx = 250 + 260, vy = 40 + 260, vr = 260;
+    ctx.fillStyle = 'rgba(10,10,9,0.85)'; ctx.beginPath(); ctx.arc(vx + 16, vy + 18, vr, 0, Math.PI * 2); ctx.fill();
+    for (let r = vr; r > 0; r -= 5) { ctx.fillStyle = (r / 5) % 2 ? '#141414' : '#0A0A09'; ctx.beginPath(); ctx.arc(vx, vy, r, 0, Math.PI * 2); ctx.fill(); }
+    const brilho = ctx.createLinearGradient(vx - vr, vy - vr, vx + vr, vy + vr);
+    brilho.addColorStop(0.3, 'rgba(242,241,238,0)'); brilho.addColorStop(0.45, 'rgba(242,241,238,0.16)'); brilho.addColorStop(0.6, 'rgba(242,241,238,0)');
+    ctx.fillStyle = brilho; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = N.botao; ctx.beginPath(); ctx.arc(vx, vy, 96, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(vx, vy, 90, 0, Math.PI * 2); ctx.clip();
+    if (capaTop) cobrir(ctx, capaTop, vx - 90, vy - 90, 180, 180); else { ctx.fillStyle = '#1c1c1b'; ctx.fillRect(vx - 90, vy - 90, 180, 180); }
+    ctx.restore();
+    ctx.fillStyle = N.creme; ctx.beginPath(); ctx.arc(vx, vy, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = N.fundo; ctx.fillRect(16, 30 + 18, 540, 540);
+    if (capaTop) cobrir(ctx, capaTop, 0, 30, 540, 540);
+    else { ctx.fillStyle = '#1c1c1b'; ctx.fillRect(0, 30, 540, 540); capaOuNome(ctx, null, p.top && p.top.album, 0, 30, 540, 540); }
+    ctx.restore();
+    // tracklist "MEUS MAIS OUVIDOS · MÊS"
+    const tx = W - 40 - 430, ty = story ? 262 : 44, faixas = (p.ouvidos || []).slice(0, 6);
+    if (faixas.length) {
+      const th = 18 + 26 + faixas.length * 34 + 18;
+      ctx.fillStyle = N.botao; ctx.fillRect(tx + 12, ty + 12, 430, th);
+      ctx.fillStyle = N.fundo; ctx.fillRect(tx, ty, 430, th);
+      ctx.save(); ctx.textBaseline = 'top';
+      ctx.font = '700 17px Barlow, sans-serif'; espacar(ctx, 3); ctx.fillStyle = N.vermelho;
+      ctx.fillText(`MEUS MAIS OUVIDOS · ${(p.mes || '').toUpperCase()}`, tx + 20, ty + 18); espacar(ctx, 0);
+      faixas.forEach((f, i) => {
+        const y = ty + 18 + 30 + i * 34;
+        ctx.font = '500 22px "Courier New", monospace';
+        ctx.fillStyle = N.apagado; ctx.fillText(`${String(i + 1).padStart(2, '0')}.`, tx + 20, y);
+        ctx.fillStyle = N.vermelho; ctx.textAlign = 'right'; ctx.fillText(`${f.audicoes}x`, tx + 410, y); const vw = ctx.measureText(`${f.audicoes}x`).width;
+        ctx.textAlign = 'left'; ctx.fillStyle = N.creme;
+        ctx.fillText(quebrar(ctx, f.album || '', 430 - 20 - 56 - vw - 30, 1)[0] || '', tx + 76, y);
+      });
+      ctx.restore();
+    }
+    // título
+    ctx.save(); ctx.font = `400 ${story ? 200 : 190}px Anton, sans-serif`; ctx.textBaseline = 'alphabetic';
+    const tamT = story ? 200 : 190, baseT = H - (story ? 360 : 58);
+    ctx.fillStyle = N.botao; ctx.fillText('PRATELEIRA', 40, baseT);
+    ctx.fillStyle = N.fundo; ctx.fillText('MINHA', 40, baseT - tamT * 0.86);
+    ctx.restore();
+    // bilhete com o total real
+    const bil = `${n.toLocaleString('pt-BR')} ${n === 1 ? 'disco' : 'discos'} e contando.`;
+    ctx.save(); ctx.font = '700 58px Caveat, cursive';
+    const bw = ctx.measureText(bil).width + 32, bx = W - 60 - bw, byB = story ? H - 612 - 70 : H - 372 - 70;
+    ctx.translate(bx + bw / 2, byB + 35); ctx.rotate(-6 * Math.PI / 180);
+    ctx.fillStyle = 'rgba(10,10,9,0.85)'; ctx.fillRect(-bw / 2 + 6, -35 + 6, bw, 70);
+    ctx.fillStyle = N.creme; ctx.fillRect(-bw / 2, -35, bw, 70);
+    ctx.fillStyle = N.fundo; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText(bil, 0, 2);
+    ctx.restore();
+    // @ + site + logo
+    ctx.save(); ctx.textBaseline = 'alphabetic';
+    const marcaTxt = `${(p.usuario || '').toUpperCase()}${p.usuario ? ' · ' : ''}HILLA.COM.BR`;
+    if (story) {
+      ctx.fillStyle = N.creme; ctx.fillRect(42, 266, 240, 64);
+      if (logo) ctx.drawImage(logo, 50, 274, 48, 48);
+      ctx.font = '400 40px Anton, sans-serif'; ctx.fillStyle = N.fundo; ctx.fillText('HILLA', 106, 313);
+      ctx.fillStyle = N.botao; ctx.fillText('/', 106 + ctx.measureText('HILLA').width, 313);
+      ctx.font = '700 20px Barlow, sans-serif'; espacar(ctx, 3.6); const mw = ctx.measureText(marcaTxt).width; ctx.fillStyle = N.creme; ctx.fillRect(42, 350, mw + 14, 32); ctx.fillStyle = N.fundo; ctx.fillText(marcaTxt, 49, 373);
+    } else {
+      ctx.font = '400 44px Anton, sans-serif';
+      if (logo) ctx.drawImage(logo, W - 42 - ctx.measureText('HILLA/').width - 12 - 50, H - 62 - 50, 50, 50);
+      ctx.fillStyle = N.fundo; ctx.textAlign = 'right';
+      ctx.fillText('/', W - 42, H - 74); const sw = ctx.measureText('/').width; ctx.fillText('HILLA', W - 42 - sw, H - 74);
+      ctx.fillStyle = N.botao; ctx.fillText('/', W - 42, H - 74);
+      ctx.font = '700 20px Barlow, sans-serif'; espacar(ctx, 3.6); ctx.fillStyle = N.fundo; ctx.fillText(marcaTxt, W - 42, H - 140);
+    }
+    ctx.restore();
+  }
+
   // ---------- modal ----------
   let estado = null;
   function montar() {
@@ -570,15 +865,18 @@
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
     await fontesProntas();
+    const logo = await drupa();
     if (estado.tipo === 'audicao') {
-      const img = estado.usarFoto && estado.imgFoto ? estado.imgFoto : estado.imgCapa;
-      desenharAudicao(ctx, W, H, estado.dados, img, { data: estado.mostrarData });
+      const foto = !!(estado.usarFoto && estado.imgFoto), img = foto ? estado.imgFoto : estado.imgCapa;
+      desenharAudicaoNova(ctx, W, H, estado.dados, img, { data: estado.mostrarData, foto }, logo);
     } else if (estado.tipo === 'recap') {
-      desenharRecap(ctx, W, H, estado.dados, estado.capas);
+      desenharRecapNovo(ctx, W, H, estado.dados, estado.capas, logo);
     } else if (estado.tipo === 'aniversario') {
-      desenharAniversario(ctx, W, H, estado.dados, estado.imgCapa);
+      desenharAniversarioNovo(ctx, W, H, estado.dados, estado.imgCapa, logo);
+    } else if (estado.tipo === 'prateleira') {
+      desenharPrateleira(ctx, W, H, estado.dados, estado.imgCapa, logo);
     } else {
-      desenharWishlist(ctx, W, H, estado.dados, estado.capas);
+      desenharWishlistNova(ctx, W, H, estado.dados, estado.capas, logo);
     }
     return new Promise(res => cv.toBlob(b => res(b), 'image/png'));
   }
@@ -678,7 +976,32 @@
         async preparar() { this.imgCapa = await carregarCapa(d.capa_url, d.artista, d.album); }
       });
     },
-    _desenhar: { desenharAudicao, desenharWishlist, desenharAniversario },   // usado nos testes
+    async prateleira(usuarioId) {   // Minha prateleira: pôster com a coleção inteira e os mais ouvidos do mês
+      const h = new Date(), mes = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}`;
+      const hoje = `${mes}-${String(h.getDate()).padStart(2, '0')}`;
+      abrir({
+        tipo: 'prateleira', dados: { discos: [], ouvidos: [], mes: '', usuario: arroba() },
+        titulo: 'Compartilhar prateleira', sub: 'Sua coleção num pôster.', alt: 'Minha prateleira',
+        nomeArquivo: 'hilla-minha-prateleira.png', texto: 'Minha prateleira na Hilla.', link: `https://hilla.com.br/perfil-publico.html?id=${usuarioId}`,
+        async preparar() {
+          const [col, rec, user] = await Promise.all([
+            chamar('/colecao').then(r => r.json()).catch(() => []),
+            chamar(`/recap?mes=${mes}&hoje=${hoje}`).then(r => r.json()).catch(() => ({})),
+            arrobaPerfil(usuarioId)]);
+          const lista = Array.isArray(col) ? col : (col.colecao || col.discos || []);
+          // mais ouvidos e mais recentes primeiro: se a parede não couber tudo, entram esses
+          const ouv = (rec && rec.mosaico || []).filter(m => m.audicoes > 0);
+          const chave = d => `${(d.artista || '').toLowerCase()}|${(d.album || '').toLowerCase()}`;
+          const peso = new Map(ouv.map((m, i) => [chave(m), 1000 - i]));
+          const discos = lista.map(d => ({ artista: d.artista, album: d.album, ano: d.ano_original || d.ano_lancamento || d.ano, capa_url: d.capa_url, data: d.data_adicao || '' }))
+            .sort((a, b) => (peso.get(chave(b)) || 0) - (peso.get(chave(a)) || 0) || String(b.data).localeCompare(String(a.data)));
+          const top = ouv[0] || discos[0] || null;
+          this.dados = { discos, ouvidos: ouv, mes: (rec && rec.nome_mes) || '', usuario: user, top };
+          this.imgCapa = top ? await carregarCapa(top.capa_url, top.artista, top.album) : null;
+        }
+      });
+    },
+    _desenhar: { desenharAudicao, desenharWishlist, desenharAniversario, desenharAudicaoNova, desenharWishlistNova, desenharAniversarioNovo, desenharRecapNovo, desenharPrateleira },   // usado nos testes
     _util: { carregarCapa, logoHilla, espacar, quebrar, cobrir, fontesProntas, contar }   // usado pela retrospectiva
   };
 })();

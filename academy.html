@@ -16,14 +16,14 @@
   <link href="fonts.css?v=1" rel="stylesheet">
   <!-- Sessão salva: no celular já começa com o layout novo (sem piscar o menu antigo) -->
   <script>try { if (localStorage.getItem('discoteca_session_token')) document.documentElement.classList.add('hb-sessao'); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=41" />
+  <link rel="stylesheet" href="style.css?v=42" />
   <style>
     .ach-head { margin: 4px 0 26px; }
     .ach-head h1 { margin: 6px 0 6px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; }
     .ach-head p { margin: 0; color: var(--ink-soft); }
     .ach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .ach-card { position: relative; display: flex; flex-direction: column; min-height: 190px; padding: 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--card-line); overflow: hidden; color: var(--paper); text-decoration: none; min-width: 0; }
-    .ach-card.ativo { border-color: rgba(201, 162, 76, .5); background: linear-gradient(160deg, rgba(201, 162, 76, .10), var(--card) 60%); transition: transform .2s, border-color .2s; }
+    .ach-card.ativo { border-color: rgba(255,47,61, .5); background: linear-gradient(160deg, rgba(255,47,61, .10), var(--card) 60%); transition: transform .2s, border-color .2s; }
     .ach-card.ativo:hover { transform: translateY(-3px); border-color: var(--terracotta); }
     .ach-card.breve > :not(.ach-rod) { opacity: .55; }
     .ach-card h3 { margin: 10px 0 4px; font-size: 19px; position: relative; }
@@ -37,7 +37,7 @@
     .ach-barra i { display: block; height: 100%; width: 0; background: var(--terracotta); }
     .ach-gold { color: var(--terracotta); font-weight: 600; }
     .ach-avisar { background: none; border: 1px solid var(--card-line); color: var(--paper); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-    .ach-avisar[aria-pressed="true"] { border-color: rgba(201, 162, 76, .5); color: var(--terracotta); }
+    .ach-avisar[aria-pressed="true"] { border-color: rgba(255,47,61, .5); color: var(--terracotta); }
     @media (max-width: 760px) {
       .ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .ach-card { min-height: 150px; padding: 14px; }

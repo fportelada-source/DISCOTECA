@@ -9,9 +9,9 @@
   --card-2: #151515;
   --text: #F0F0F0;
   --muted: #999999;
-  --gold: #C9A24C;
-  --gold-soft: rgba(201, 162, 76, .12);
-  --gold-line: rgba(201, 162, 76, .35);
+  --gold: #FF2F3D;
+  --gold-soft: rgba(255,47,61, .12);
+  --gold-line: rgba(255,47,61, .35);
   --line: #303030;
   --line-soft: #242424;
   --danger: #c2593f;
@@ -190,7 +190,7 @@ a.chip:hover, button.chip:hover { color: var(--text); border-color: #4a4a4a; }
 .jnode.seen a { border-color: var(--gold-line); color: var(--text); }
 .jnode.done a { background: var(--gold); border-color: var(--gold); color: #151515; }
 .jnode.current a { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 5px var(--gold-soft); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(201, 162, 76, .05); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(255,47,61, .05); } }
 .jmod .jp { font-size: 13px; color: var(--muted); text-align: right; }
 .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
@@ -392,9 +392,9 @@ a.chip:hover, button.chip:hover { color: var(--text); border-color: #4a4a4a; }
 .modbar .row { display: flex; gap: 3px; }
 .modbar .row a { flex: 1; height: 30px; border-radius: 4px; background: #1f1f1f; position: relative; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #555; transition: transform .2s var(--ease); }
 .modbar .row a:hover { transform: translateY(-2px); color: var(--text); }
-.modbar .row a.l1 { background: rgba(201, 162, 76, .22); color: #d9c08a; }
-.modbar .row a.l2 { background: rgba(201, 162, 76, .45); color: #1b1b1b; }
-.modbar .row a.l3 { background: rgba(201, 162, 76, .72); color: #141414; }
+.modbar .row a.l1 { background: rgba(255,47,61, .22); color: #d9c08a; }
+.modbar .row a.l2 { background: rgba(255,47,61, .45); color: #1b1b1b; }
+.modbar .row a.l3 { background: rgba(255,47,61, .72); color: #141414; }
 .modbar .row a.l4 { background: var(--gold); color: #141414; }
 .gaps { display: flex; flex-wrap: wrap; gap: 8px; }
 .strong-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }

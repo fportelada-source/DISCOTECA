@@ -148,10 +148,10 @@
     const g = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.2, r * 0.05, cx, cy, r);
     g.addColorStop(0, '#1f1f1f'); g.addColorStop(0.75, '#060606');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(201,162,76,0.07)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,47,61,0.07)'; ctx.lineWidth = 2;
     for (let k = r * 0.9; k > r * 0.28; k -= 11) { ctx.beginPath(); ctx.arc(cx, cy, k, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(201,162,76,0.15)'; ctx.beginPath(); ctx.arc(cx, cy, r * 0.24, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(201,162,76,0.55)'; ctx.font = `700 ${Math.round(r * 0.13)}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255,47,61,0.15)'; ctx.beginPath(); ctx.arc(cx, cy, r * 0.24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,47,61,0.55)'; ctx.font = `700 ${Math.round(r * 0.13)}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('D.', cx, cy); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   }
   // logotipo "hilla" com os dois ls em ouro (Inter 900). x é a borda esquerda, ou a direita/centro conforme alinhar
@@ -180,7 +180,7 @@
     ctx.fillStyle = FUNDO; ctx.fillRect(0, 0, W, H);
     const cx = W / 2, cy = H * 0.45, alcance = Math.hypot(W, H) / 2;
     ctx.save();
-    const sulcos = [[3, 'rgba(201,162,76,0.04)'], [7, 'rgba(240,240,240,0.04)'], [23, 'rgba(240,240,240,0.015)']];
+    const sulcos = [[3, 'rgba(255,47,61,0.04)'], [7, 'rgba(240,240,240,0.04)'], [23, 'rgba(240,240,240,0.015)']];
     sulcos.forEach(([passo, cor]) => {
       for (let r = passo * k; r < alcance; r += passo * k) {
         const t = r / alcance, mascara = t < 0.6 ? 1 : t < 0.8 ? 1 - (t - 0.6) / 0.2 * 0.4 : 0.6 * (1 - (t - 0.8) / 0.2);
@@ -193,7 +193,7 @@
     vin.addColorStop(0.3, 'rgba(0,0,0,0)'); vin.addColorStop(1, 'rgba(0,0,0,0.35)');
     ctx.fillStyle = vin; ctx.fillRect(0, 0, W, H);
     const amb = ctx.createRadialGradient(cx, H * 0.42, 0, cx, H * 0.42, alcance * 0.55);
-    amb.addColorStop(0, 'rgba(201,162,76,0.06)'); amb.addColorStop(1, 'rgba(201,162,76,0)');
+    amb.addColorStop(0, 'rgba(255,47,61,0.06)'); amb.addColorStop(1, 'rgba(255,47,61,0)');
     ctx.fillStyle = amb; ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
@@ -298,10 +298,10 @@
     ctx.save();                                           // sulcos de vinil, sumindo pras bordas
     for (let r = 3 * s; r < W * 0.95; r += 3 * s) {
       const alfa = Math.max(0, 1 - Math.max(0, r / (W * 0.95) - 0.55) / 0.4) * 0.55;
-      ctx.strokeStyle = `rgba(201,162,76,${0.045 * alfa})`; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,47,61,${0.045 * alfa})`; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     }
     const brilho = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.45);
-    brilho.addColorStop(0, 'rgba(201,162,76,0.05)'); brilho.addColorStop(1, 'rgba(201,162,76,0)');
+    brilho.addColorStop(0, 'rgba(255,47,61,0.05)'); brilho.addColorStop(1, 'rgba(255,47,61,0)');
     ctx.fillStyle = brilho; ctx.fillRect(0, 0, W, H); ctx.restore();
     const pad = 56 * s;
     let y = oy + 44 * s;
@@ -375,13 +375,13 @@
       const n = +ouv[d] || 0, f = forca(y, y + l);
       ctx.save();
       if (n > 0) {
-        ctx.shadowColor = `rgba(201,162,76,${0.35 * f})`; ctx.shadowBlur = (n >= 3 ? 30 : 22) * k;
-        ctx.fillStyle = `rgba(201,162,76,${(n >= 3 ? 0.13 : n === 2 ? 0.10 : 0.075) * f})`;
+        ctx.shadowColor = `rgba(255,47,61,${0.35 * f})`; ctx.shadowBlur = (n >= 3 ? 30 : 22) * k;
+        ctx.fillStyle = `rgba(255,47,61,${(n >= 3 ? 0.13 : n === 2 ? 0.10 : 0.075) * f})`;
       } else ctx.fillStyle = `rgba(240,240,240,${0.018 * f})`;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, l, l, l * 0.2) : ctx.rect(x, y, l, l); ctx.fill();
       ctx.restore();
       ctx.font = `700 ${l * 0.2}px Inter, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillStyle = n > 0 ? `rgba(201,162,76,${0.30 * f})` : `rgba(240,240,240,${0.08 * f})`;
+      ctx.fillStyle = n > 0 ? `rgba(255,47,61,${0.30 * f})` : `rgba(240,240,240,${0.08 * f})`;
       ctx.fillText(String(d), x + l * 0.13, y + l * 0.11);
     }
     ctx.restore();
@@ -394,7 +394,7 @@
     ctx.save();
     for (let rr = 7 * k; rr < alcance; rr += 7 * k) {
       ctx.globalAlpha = 0.9 * Math.max(0, 1 - rr / alcance);
-      ctx.strokeStyle = 'rgba(201,162,76,0.05)'; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,47,61,0.05)'; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.globalAlpha = 1;
     const vin = ctx.createRadialGradient(cx, cy, 0, cx, cy, alcance);

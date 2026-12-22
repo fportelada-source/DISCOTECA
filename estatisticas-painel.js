@@ -257,7 +257,7 @@
     let comHora = 0;
     A.forEach(a => { if (!a[1]) return; comHora++; const dw = (new Date(a[0] + 'T12:00:00').getDay() + 6) % 7; grade[dw][Math.floor(+a[1].slice(0, 2) / 3)]++; });
     const mx = Math.max(1, ...grade.flat());
-    $('spRelogio').innerHTML = comHora ? `<div class="sp-clock"><span></span>${HS.map(h => `<span>${h}h</span>`).join('')}${grade.map((l, r) => `<span>${DS[r]}</span>${l.map((v, c) => `<i style="background:rgba(201,162,76,${v ? (0.2 + v / mx * 0.8).toFixed(2) : 0.06})" title="${DS[r]}, ${HS[c]}h–${HS[c] + 3}h: ${v}"></i>`).join('')}`).join('')}</div>
+    $('spRelogio').innerHTML = comHora ? `<div class="sp-clock"><span></span>${HS.map(h => `<span>${h}h</span>`).join('')}${grade.map((l, r) => `<span>${DS[r]}</span>${l.map((v, c) => `<i style="background:rgba(255,47,61,${v ? (0.2 + v / mx * 0.8).toFixed(2) : 0.06})" title="${DS[r]}, ${HS[c]}h–${HS[c] + 3}h: ${v}"></i>`).join('')}`).join('')}</div>
       <p class="sp-nota">${comHora} de ${A.length} audições têm hora registrada.</p>` : `<div class="sp-vazio">Registre a hora nas audições para ver quando você mais ouve.</div>`;
 
     // esperando a agulha (nunca ouvidos, de todos os tempos)
